@@ -1,7 +1,7 @@
 clean:
 	docker container rm -f my-postgres
 	docker container rm -f postgres:17.5
-	docker container rm -f dpage/pgadmin:9.5.0
+	docker container rm -f pgadmin
 
 db-clean:
 	rm -rf ./data/*.*
@@ -29,8 +29,8 @@ restart:
 	docker restart my-postgres
 
 stop:
-	docker stop my-postgres
-	docker stop pgadmin4
+	-docker stop my-postgres
+	-docker stop pgadmin
 
 connect:
 	docker exec -it my-postgres /bin/bash
